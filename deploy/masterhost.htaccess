@@ -1,0 +1,34 @@
+Options -Indexes -MultiViews
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Masterhost terminates TLS upstream and sets an HTTPS environment variable.
+RewriteCond %{HTTP_HOST} !^www\.teplogas1\.ru$ [NC]
+RewriteRule ^ https://www.teplogas1.ru%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{ENV:HTTPS} !=1
+RewriteRule ^ https://www.teplogas1.ru%{REQUEST_URI} [R=301,L]
+
+RewriteRule ^index\.(php|html)$ / [R=301,L]
+RewriteRule ^search\.php$ /katalog.php [R=301,L]
+RewriteRule ^sitemap\.xml\.php$ /sitemap.xml [R=301,L]
+RewriteRule ^doc-not-found\.php$ - [R=404,L]
+
+# BUILD_ROUTE_ALIASES
+
+# The physical files end in .html, so PHP is never invoked.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(html|json|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

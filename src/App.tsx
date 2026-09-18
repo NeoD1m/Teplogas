@@ -138,12 +138,12 @@ const categories = [
 const PHONE = '+7 (495) 792-83-87';
 function Logo() {
   return (
-    <a href="/" className="logo" aria-label="ТеплоГаз — главная">
+    <a href="/" className="logo" aria-label="ТеплоГазАвтоматика — главная">
       <span className="logo-symbol">
         <Flame size={29} strokeWidth={1.7} />
       </span>
       <span>
-        тепло<span className="logo-light">газ</span>
+        ТеплоГаз<span className="logo-light">Автоматика</span>
         <small>ИНЖЕНЕРНАЯ АВТОМАТИКА</small>
       </span>
     </a>
@@ -246,7 +246,7 @@ function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} ТеплоГаз</span>
+        <span>© {new Date().getFullYear()} ТеплоГазАвтоматика</span>
         <span>Автоматика. Компоненты. Инженерный подход.</span>
         <a href="/contact.php">
           Офис и склад <ArrowUpRight size={14} />
@@ -524,7 +524,8 @@ function Catalog() {
       })
       .then((data) => {
         setItems(data as SearchItem[]);
-        setQuery(new URLSearchParams(window.location.search).get('q') || '');
+        const params = new URLSearchParams(window.location.search);
+        setQuery(params.get('q') || params.get('search') || '');
       })
       .catch((e) => {
         if (e.name !== 'AbortError') setError(true);
@@ -690,7 +691,7 @@ function Catalog() {
           <div className="results-grid">
             {results.slice(0, limit).map((item) => (
               <a href={item.path} key={item.path} className="result-card">
-                <span className="micro">{item.group || 'ТЕПЛОГАЗ'}</span>
+                <span className="micro">{item.group || 'ТЕПЛОГАЗАВТОМАТИКА'}</span>
                 <h3>{item.title}</h3>
                 <p>
                   {item.text.slice(0, 130)}
@@ -792,7 +793,7 @@ function ContentPage({ page }: { page: Page }) {
             <div className="page-heading">
               <span className="eyebrow">
                 {company
-                  ? 'ТЕПЛОГАЗ / ' +
+                  ? 'ТЕПЛОГАЗАВТОМАТИКА / ' +
                     (page.path === '/service.php' || page.path === '/boiler.php'
                       ? 'ИНЖЕНЕРНЫЙ СЕРВИС'
                       : 'КОМПАНИЯ')

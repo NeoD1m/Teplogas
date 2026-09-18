@@ -131,10 +131,11 @@ button {
   align-items: center;
   gap: 11px;
   line-height: 1;
-  font-size: 1.92rem;
+  font-size: 1.48rem;
   font-weight: 750;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.055em;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 .logo-symbol {
   background: var(--navy);
@@ -749,7 +750,7 @@ footer {
 }
 .footer-main .logo {
   color: white;
-  font-size: 1.75rem;
+  font-size: 1.25rem;
 }
 .footer-main .logo-light {
   color: #e2edef;
@@ -1368,7 +1369,7 @@ footer {
     font-size: 0.9rem;
   }
   .logo {
-    font-size: 1.75rem;
+    font-size: 1.25rem;
   }
   .hero-grid {
     gap: 35px;
@@ -1579,9 +1580,10 @@ footer {
   }
   .header-inner {
     height: 79px;
+    gap: 12px;
   }
   .logo {
-    font-size: 1.7rem;
+    font-size: 1.05rem;
     gap: 9px;
   }
   .logo-symbol {
@@ -1590,11 +1592,13 @@ footer {
     border-radius: 6px;
   }
   .logo small {
-    font-size: 0.75rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
     margin-top: 7px;
   }
   .menu-toggle {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 44px;

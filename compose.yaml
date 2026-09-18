@@ -1,7 +1,10 @@
 name: teplogas
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        SITE_ORIGIN: https://teplogas.neodim.fun
     image: teplogas-site:latest
     container_name: teplogas-web
     restart: unless-stopped

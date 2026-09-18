@@ -9,7 +9,7 @@ const escape = (s) =>
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
-const origin = 'https://teplogas.neodim.fun';
+const origin = new URL(process.env.SITE_ORIGIN || 'https://www.teplogas1.ru').origin;
 pages['/404'] = {
   path: '/404',
   title: 'Страница не найдена',
@@ -27,11 +27,11 @@ for (const [path, page] of Object.entries(pages)) {
         : path.replace(/^\//, '') + (path.endsWith('/') ? 'index.html' : '');
   const title =
     path === '/'
-      ? 'ТеплоГаз — автоматика и запчасти для котлов и горелок'
-      : page.title + ' | ТеплоГаз';
+      ? 'ТеплоГазАвтоматика — автоматика и запчасти для котлов и горелок'
+      : page.title + ' | ТеплоГазАвтоматика';
   const description = (
     page.text ||
-    'Автоматика и запчасти для котлов, горелок и тепловых пунктов. ТеплоГаз. Подбор, поставка, монтаж и ремонт.'
+    'Автоматика и запчасти для котлов, горелок и тепловых пунктов. ТеплоГазАвтоматика. Подбор, поставка, монтаж и ремонт.'
   ).slice(0, 180);
   const boot = { ...page, text: '' };
   let html = template
@@ -43,7 +43,7 @@ for (const [path, page] of Object.entries(pages)) {
   html = html
     .replace(
       '</head>',
-      `<link rel="canonical" href="${escape(origin + path)}"/>${path === '/404' ? '<meta name="robots" content="noindex"/>' : ''}</head>`,
+      `<link rel="canonical" href="${escape(origin + path)}"/>${['/404', '/403.php'].includes(path) ? '<meta name="robots" content="noindex"/>' : ''}</head>`,
     )
     .replace(
       '<div id="root"></div>',
@@ -56,7 +56,7 @@ await writeFile(
   'dist/sitemap.xml',
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     Object.keys(pages)
-      .filter((p) => p !== '/404')
+      .filter((p) => !['/404', '/403.php'].includes(p))
       .map((p) => `<url><loc>${escape(origin + p)}</loc></url>`)
       .join('') +
     '</urlset>',

@@ -3,6 +3,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+ARG SITE_ORIGIN=https://www.teplogas1.ru
+ENV SITE_ORIGIN=$SITE_ORIGIN
 RUN npm run build
 
 FROM nginx:stable-alpine AS runtime
