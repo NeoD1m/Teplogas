@@ -46,7 +46,9 @@ Backups and before/after checks are in `/raid/teplogas/backups`. The map/carpet 
 
 ## DNS and HTTPS
 
-Create the following record in the Cloudflare DNS zone for `neodim.fun`:
+Production is live at <https://teplogas.neodim.fun/>. The DNS-only A record points to `95.165.135.23`; Nginx redirects HTTP to HTTPS and uses a dedicated Let's Encrypt certificate for this hostname. The existing twice-daily systemd renewal timer runs the shared Certbot renewal script. A renewal simulation succeeded on 18 September 2026.
+
+For a fresh server, create the following record in the Cloudflare DNS zone for `neodim.fun`:
 
 - Type: `A`
 - Name: `teplogas`
