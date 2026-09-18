@@ -1,0 +1,86 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 23779,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/katalog.php",
+    "status": 200,
+    "bytes": 19912,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/siemens.php",
+    "status": 200,
+    "bytes": 24842,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/automatic.php",
+    "status": 200,
+    "bytes": 37426,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/albatros2-rvs/rvs63.283/101.php",
+    "status": 200,
+    "bytes": 21110,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/contact.php",
+    "status": 200,
+    "bytes": 11364,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/service.php",
+    "status": 200,
+    "bytes": 24301,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/Mizudo.php",
+    "status": 200,
+    "bytes": 19034,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/qaa24",
+    "status": 200,
+    "bytes": 17559,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/search-index.json",
+    "status": 200,
+    "bytes": 1227308,
+    "content_type": "application/json"
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "bytes": 65413,
+    "content_type": "text/xml; charset=utf-8"
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "bytes": 72,
+    "content_type": "text/plain; charset=utf-8"
+  },
+  {
+    "path": "/this-page-does-not-exist",
+    "status": 404,
+    "bytes": 5809,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/media/b496ebf12281f5.pdf",
+    "status": 200,
+    "bytes": 11700983,
+    "content_type": "application/pdf"
+  }
+]

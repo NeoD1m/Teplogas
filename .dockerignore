@@ -1,0 +1,9 @@
+node_modules
+dist
+.prerender
+.git
+.openai
+work
+backups
+*.tsbuildinfo
+public/content.json
