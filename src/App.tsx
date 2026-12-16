@@ -835,11 +835,8 @@ function ContentPage({ page }: { page: Page }) {
             )}
             {page.path === '/service.php' && (
               <div className="engineer-contacts">
-                <a className="button navy" href="tel:+79262800730">
-                  Виталий: +7 926 280-07-30 <Phone size={17} />
-                </a>
-                <a className="button outline" href="tel:+79647041697">
-                  Сергей: +7 964 704-16-97 <Phone size={17} />
+                <a className="button navy" href="tel:+79262273337">
+                  Михаил: 8 926 227 33 37 <Phone size={17} />
                 </a>
               </div>
             )}
